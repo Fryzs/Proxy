@@ -5,6 +5,7 @@
         public Form1()
         {
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
 
             _consultation = new BankConsultationProxy(new ListBoxConsultationLogger(listBox1));
 

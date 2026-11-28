@@ -102,7 +102,7 @@
             Controls.Add(button1);
             Controls.Add(comboBox1);
             Name = "Form1";
-            Text = "Form1";
+            Text = "Банківська консультація";
             ResumeLayout(false);
             PerformLayout();
         }
