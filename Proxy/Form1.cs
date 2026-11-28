@@ -1,4 +1,4 @@
-namespace Proxy
+п»їnamespace Proxy
 {
     public partial class Form1 : Form
     {
@@ -11,7 +11,7 @@ namespace Proxy
             LoadQuestions();
         }
 
-        private IBankConsultation _consultation;
+        private readonly IBankConsultation _consultation;
 
         private void LoadQuestions()
         {
@@ -24,23 +24,19 @@ namespace Proxy
             if (comboBox1.Items.Count > 0)
                 comboBox1.SelectedIndex = 0;
         }
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
-        }
 
         private void button1_Click(object sender, EventArgs e)
         {
             if (comboBox1.SelectedItem is not FAQQuestion question)
             {
-                MessageBox.Show("Оберіть питання зі списку.", "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("РћР±РµСЂС–С‚СЊ РїРёС‚Р°РЅРЅСЏ Р·С– СЃРїРёСЃРєСѓ.", "РџРѕРјРёР»РєР°", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             var result = _consultation.GetAnswer(question);
 
             textBox1.Text = result.Answer;
-            label1.Text = $"Джерело: {result.Source} | Час: {result.CreatedAt:HH:mm:ss}";
+            label1.Text = $"Р”Р¶РµСЂРµР»Рѕ: {result.Source} | Р§Р°СЃ: {result.CreatedAt:HH:mm:ss}";
 
         }
 
@@ -48,7 +44,7 @@ namespace Proxy
         {
             var list = _consultation.GetAvailableQuestions();
             var text = string.Join(Environment.NewLine, list.Select(x => "- " + x));
-            MessageBox.Show(text, "Доступні питання", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(text, "Р”РѕСЃС‚СѓРїРЅС– РїРёС‚Р°РЅРЅСЏ", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

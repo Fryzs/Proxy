@@ -12,14 +12,15 @@ namespace Proxy
 
         public ListBoxConsultationLogger(ListBox listBox) => _listBox = listBox;
 
-        public void LogRequest(FAQQuestion question)
-        {
-            _listBox.Items.Add($"→ Запит: {question}");
-        }
+        public void LogRequest(FAQQuestion question) => Add($"→ Запит: {question}");
 
-        public void LogResponse(ConsultationResult result)
+        public void LogResponse(ConsultationResult result) => Add($"← Відповідь ({result.Source}): {result.Answer}");
+
+        /// <summary>Додає рядок і прокручує журнал до нього (раніше нові записи ховалися внизу).</summary>
+        private void Add(string line)
         {
-            _listBox.Items.Add($"← Відповідь ({result.Source}): {result.Answer}");
+            _listBox.Items.Add(line);
+            _listBox.TopIndex = _listBox.Items.Count - 1;
         }
     }
 }
